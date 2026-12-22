@@ -1,5 +1,7 @@
 # nccl-lens
 
+> **Heads-up: nccl-lens v2 is in progress.** Active development is happening on the [`v2` branch](https://github.com/rastringer/nccl-lens/tree/v2) — a rebuild that turns the synthetic-straggler benchmark below into a tool that diagnoses collectives it didn't create. This `main` branch holds the original v0.x code until v2 is ready to replace it.
+
 (WIP) A lightweight NCCL communication profiler for detecting tail latency and slow ranks in distributed GPU workloads.
 
 ## Features
