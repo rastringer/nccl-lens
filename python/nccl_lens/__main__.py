@@ -11,12 +11,12 @@ from . import __version__
 from .diagnose import diagnose, format_report
 from .trace import TraceError, load_trace, validate_trace
 
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        parser="nccl-lens",
-        description="Diagnose laggards in distributed GPU collectives.",
+        prog="nccl-lens",
+        description="Diagnose stragglers in distributed GPU collectives.",
     )
-
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -26,7 +26,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--baseline-ms",
         type=float,
         default=None,
-        help="known-healthy duration for the op/size in ms (default: fastest observed iteration)"
+        help="known-healthy duration for the op/size in ms (default: fastest observed iteration)",
     )
     p.add_argument(
         "--tolerance-ms",
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
-    if args.command != "diagose":
+    if args.command != "diagnose":
         return 1
 
     if args.baseline_ms is not None and args.baseline_ms <= 0:
