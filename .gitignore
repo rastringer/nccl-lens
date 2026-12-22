@@ -1,0 +1,31 @@
+# Python bytecode and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Virtual environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local trace output (keep checked-in test fixtures out of this rule by naming them in tests/)
+traces/
